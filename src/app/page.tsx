@@ -1,8 +1,8 @@
-import { db } from '@/lib/db';
-import { boards } from '@/lib/schema';
-import { getOrCreateSession } from '@/lib/session';
-import { desc, eq } from 'drizzle-orm';
-import BoardList from '@/components/BoardList';
+import { db } from "@/lib/db";
+import { boards } from "@/lib/schema";
+import { getOrCreateSession } from "@/lib/session";
+import { desc, eq } from "drizzle-orm";
+import BoardList from "@/components/BoardList";
 
 export default async function Home() {
   const sessionId = await getOrCreateSession();

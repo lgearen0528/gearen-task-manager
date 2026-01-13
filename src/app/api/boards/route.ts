@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/db';
-import { boards } from '@/lib/schema';
-import { getOrCreateSession } from '@/lib/session';
-import { desc, eq } from 'drizzle-orm';
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { boards } from "@/lib/schema";
+import { getOrCreateSession } from "@/lib/session";
+import { desc, eq } from "drizzle-orm";
 
 export async function GET(req: NextRequest) {
   try {
@@ -16,9 +16,9 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(result);
   } catch (error) {
-    console.error('Error in GET /api/boards:', error);
+    console.error("Error in GET /api/boards:", error);
     return NextResponse.json(
-      { error: 'Internal Server Error' },
+      { error: "Internal Server Error" },
       { status: 500 }
     );
   }
@@ -30,11 +30,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { title } = body;
 
-    if (!title || typeof title !== 'string' || title.trim().length === 0) {
-      return NextResponse.json(
-        { error: 'Title is required' },
-        { status: 400 }
-      );
+    if (!title || typeof title !== "string" || title.trim().length === 0) {
+      return NextResponse.json({ error: "Title is required" }, { status: 400 });
     }
 
     const [newBoard] = await db
@@ -47,9 +44,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(newBoard, { status: 201 });
   } catch (error) {
-    console.error('Error in POST /api/boards:', error);
+    console.error("Error in POST /api/boards:", error);
     return NextResponse.json(
-      { error: 'Internal Server Error' },
+      { error: "Internal Server Error" },
       { status: 500 }
     );
   }

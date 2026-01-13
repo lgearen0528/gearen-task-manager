@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Board = {
   id: string;
@@ -9,9 +9,13 @@ type Board = {
   createdAt: string;
 };
 
-export default function BoardList({ initialBoards }: { initialBoards: Board[] }) {
+export default function BoardList({
+  initialBoards,
+}: {
+  initialBoards: Board[];
+}) {
   const [boards, setBoards] = useState<Board[]>(initialBoards);
-  const [newBoardTitle, setNewBoardTitle] = useState('');
+  const [newBoardTitle, setNewBoardTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -21,25 +25,25 @@ export default function BoardList({ initialBoards }: { initialBoards: Board[] })
 
     setIsLoading(true);
     try {
-      const res = await fetch('/api/boards', {
-        method: 'POST',
+      const res = await fetch("/api/boards", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ title: newBoardTitle }),
       });
 
       if (!res.ok) {
-        console.error('Failed to create board');
+        console.error("Failed to create board");
         return;
       }
 
       const newBoard = await res.json();
       setBoards((prev) => [newBoard, ...prev]);
-      setNewBoardTitle('');
+      setNewBoardTitle("");
       router.refresh(); // Refresh server components if needed
     } catch (error) {
-      console.error('Error creating board:', error);
+      console.error("Error creating board:", error);
     } finally {
       setIsLoading(false);
     }
@@ -48,7 +52,7 @@ export default function BoardList({ initialBoards }: { initialBoards: Board[] })
   return (
     <div className="w-full max-w-md mx-auto p-4">
       <h2 className="text-2xl font-bold mb-4">My Boards</h2>
-      
+
       <form onSubmit={handleCreateBoard} className="mb-8 flex gap-2">
         <input
           type="text"
@@ -63,12 +67,14 @@ export default function BoardList({ initialBoards }: { initialBoards: Board[] })
           disabled={isLoading || !newBoardTitle.trim()}
           className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
         >
-          {isLoading ? 'Creating...' : 'Create'}
+          {isLoading ? "Creating..." : "Create"}
         </button>
       </form>
 
       {boards.length === 0 ? (
-        <p className="text-gray-500 text-center">No boards yet. Create one to get started!</p>
+        <p className="text-gray-500 text-center">
+          No boards yet. Create one to get started!
+        </p>
       ) : (
         <ul className="space-y-2">
           {boards.map((board) => (
