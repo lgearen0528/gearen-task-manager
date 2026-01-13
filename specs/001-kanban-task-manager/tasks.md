@@ -21,11 +21,11 @@ description: "Task list for Kanban Task Manager implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create Next.js project with TypeScript and Tailwind CSS in `.`
-- [ ] T002 [P] Configure BiomeJS for linting and formatting in `biome.json`
-- [ ] T003 [P] Configure Vitest for testing in `vitest.config.ts` and `tests/setup.ts`
-- [ ] T004 Setup Docker Compose for PostgreSQL in `docker-compose.yml`
-- [ ] T005 [P] Install dependencies: Drizzle ORM, dnd-kit, clsx, tailwind-merge
+- [x] T001 Create Next.js project with TypeScript and Tailwind CSS in `.`
+- [x] T002 [P] Configure BiomeJS for linting and formatting in `biome.json`
+- [x] T003 [P] Configure Vitest for testing in `vitest.config.ts` and `tests/setup.ts`
+- [x] T004 Setup Docker Compose for PostgreSQL in `docker-compose.yml`
+- [x] T005 [P] Install dependencies: Drizzle ORM, dnd-kit, clsx, tailwind-merge
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -33,11 +33,11 @@ description: "Task list for Kanban Task Manager implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Setup Drizzle ORM client and schema configuration in `lib/db.ts` and `drizzle.config.ts`
-- [ ] T007 Create base database schema (Session, Board, List, Card) in `lib/schema.ts`
-- [ ] T008 Create database migration script and run initial migration in `package.json`
-- [ ] T009 Implement session management utility (UUID generation/storage) in `lib/session.ts`
-- [ ] T010 Create API route wrapper for session validation in `lib/api-middleware.ts`
+- [x] T006 Setup Drizzle ORM client and schema configuration in `lib/db.ts` and `drizzle.config.ts`
+- [x] T007 Create base database schema (Session, Board, List, Card) in `lib/schema.ts`
+- [x] T008 Create database migration script and run initial migration in `package.json`
+- [x] T009 Implement session management utility (UUID generation/storage) in `lib/session.ts`
+- [x] T010 Create API route wrapper for session validation in `lib/api-middleware.ts`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
